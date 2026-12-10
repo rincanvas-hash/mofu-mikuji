@@ -668,12 +668,14 @@
         x.strokeStyle=c.hex; x.lineWidth=4; rrect(x,48,cy,W-96,chh,40); x.stroke();
 
         x.fillStyle="#4a4038"; x.textAlign="center";
-        if(u.limited){ x.fillStyle="#d3762a"; x.font="bold 30px "+FONT; x.fillText(u.icon+" "+u.label, W/2, cy+58); x.fillStyle="#4a4038"; }
+        /* 限定のタグがあるときは、おみくじ名と文を少し下げる（タグと名前が重ならないように） */
+        var off=u.limited?20:0;
+        if(u.limited){ x.fillStyle="#d3762a"; x.font="bold 30px "+FONT; x.fillText(u.icon+" "+u.label, W/2, cy+48); x.fillStyle="#4a4038"; }
         x.font="bold 86px "+FONT;
-        x.fillText(o.name, W/2, cy+122);
+        x.fillText(o.name, W/2, cy+122+off);
 
         x.font="38px "+FONT;
-        var ls=wrap(x,o.text,W-200), ty=cy+200;
+        var ls=wrap(x,o.text,W-200), ty=cy+200+off;
         for(var i=0;i<ls.length && i<4;i++){ x.fillText(ls[i], W/2, ty); ty+=58; }
 
         var by=cy+chh-152;
