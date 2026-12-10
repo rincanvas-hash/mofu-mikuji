@@ -405,7 +405,7 @@ const COLORS = [
  }
 ];
 
-const IMG_COUNT = 62;
+const IMG_COUNT = 69;
 
 // 季節を感じる通常写真は、その月だけ出す（番号: [出す月]）。書いていない写真は1年中出る。
 // 34=どんぐり、38=もみじとクッキー、40=窓の外が紅葉
@@ -416,7 +416,9 @@ const AUTUMN = [9,10,11];
 const IMG_MONTHS = {
   34:AUTUMN, 38:AUTUMN, 40:AUTUMN,
   48:AUTUMN, 49:AUTUMN, 50:AUTUMN, 51:AUTUMN, 52:AUTUMN, 53:AUTUMN,
-  54:AUTUMN, 56:AUTUMN, 57:AUTUMN, 58:AUTUMN, 59:AUTUMN, 62:AUTUMN
+  54:AUTUMN, 56:AUTUMN, 57:AUTUMN, 58:AUTUMN, 59:AUTUMN, 62:AUTUMN,
+  // 63=コロッケ(窓の外が紅葉)、64=チューリップの球根植え、67=焼きいも、68=すずめの水あび(落ち葉)、69=毛糸玉(窓の外が紅葉)
+  63:AUTUMN, 64:AUTUMN, 67:AUTUMN, 68:AUTUMN, 69:AUTUMN
 };
 
 // ===== 月替わりの限定 =====
@@ -438,6 +440,22 @@ const SEASON = {
       { name:"おもちホワイト",   hex:"#F7F3EC" },
       { name:"はつひのオレンジ", hex:"#F2994A" },
       { name:"おめでたレッド",   hex:"#C8323E" }
+    ]
+  },
+  "2": {
+    label: "2月限定", icon: "🌸",
+    banner: "🌸 2月限定 うめ吉・チョコ吉・ゆきだるま吉 登場中！",
+    complete: { img:"2-complete.jpg", title:"うめ・チョコ・ゆきだるま弁当",
+      mofu:"3つ集めてくれてありがとう！ 2月のお弁当、モフより気持ちをこめて作ったワン🌸" },
+    omikuji: [
+      { name:"うめ吉",       text:"ほころぶ日。寒さの中でも、つぼみはちゃんとふくらんでるよ。いい香りがしたら、深呼吸してね。", img:"2-ume.jpg" },
+      { name:"チョコ吉",     text:"あまくなる日。がんばった自分に、ひとつぶどうぞ。だれかにおすそわけすると、もっとあまくなるワン。", img:"2-choco.jpg" },
+      { name:"ゆきだるま吉", text:"ならんで歩く日。ひとりじゃないよ。となりにだれかがいると、雪道もあったかいね。", img:"2-yukidaruma.jpg" }
+    ],
+    colors: [
+      { name:"うめピンク",       hex:"#F2A0B5" },
+      { name:"ショコラブラウン", hex:"#6B4226" },
+      { name:"ゆきぼうしブルー", hex:"#8DB8E0" }
     ]
   },
   "10": {
