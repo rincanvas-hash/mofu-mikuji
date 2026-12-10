@@ -312,8 +312,24 @@
 <script>
 (function(){
   "use strict";
+  /* おみくじの中身（data.js）が読み込めなかったとき: 何も起きないままにせず、案内を出す */
+  if(typeof OMIKUJI==="undefined" || typeof COLORS==="undefined" || typeof SEASON==="undefined" || typeof IMG_COUNT==="undefined"){
+    var db=document.getElementById("draw");
+    db.textContent="もう一度読み込む";
+    db.onclick=function(){ location.reload(); };
+    var note=document.createElement("div");
+    note.className="banner"; note.id="loadErr"; note.style.margin="0 0 12px";
+    note.textContent="🐾 おみくじの読み込みに失敗しました。電波のよいところで、下のボタンを押してください";
+    db.parentNode.insertBefore(note, db);
+    var subs=document.querySelectorAll("#s-title .btn.sub");
+    for(var si0=0;si0<subs.length;si0++) subs[si0].style.display="none";
+    return;
+  }
   var KEY="mofumikuji.history", MKEY="mofumikuji.mute";
-  var hist=load(), muted=localStorage.getItem(MKEY)==="1";
+  /* 保存ができないブラウザ（アプリ内ブラウザなど）でも止まらないようにする */
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  var hist=load(), muted=lsGet(MKEY)==="1";
   var calMonth=new Date();
 
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } }
@@ -342,7 +358,7 @@
   var muteBtn=document.getElementById("mute");
   muteBtn.textContent = muted ? "🔕" : "🔔";
   muteBtn.onclick=function(){
-    muted=!muted; localStorage.setItem(MKEY,muted?"1":"0");
+    muted=!muted; lsSet(MKEY,muted?"1":"0");
     muteBtn.textContent = muted ? "🔕" : "🔔"; if(!muted) chime();
   };
 
