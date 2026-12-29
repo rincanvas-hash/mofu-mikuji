@@ -308,7 +308,7 @@
   </div>
 </div>
 
-<script src="assets/data.js?v=8"></script>
+<script src="assets/data.js?v=9"></script>
 <script>
 (function(){
   "use strict";
@@ -392,6 +392,7 @@
     for(var n=1;n<=IMG_COUNT;n++){
       var ms=(typeof IMG_MONTHS!=="undefined") ? IMG_MONTHS[n] : null;
       if(ms && ms.indexOf(m)<0) continue;
+      if(typeof IMG_RETIRED!=="undefined" && IMG_RETIRED.indexOf(n)>=0) continue;   /* 引退した写真は新しくは出さない */
       if(avoid.indexOf(n-1)<0) pool.push(n-1);
     }
     if(!pool.length) return pick(IMG_COUNT, avoid);
@@ -414,7 +415,7 @@
       return { name:so.name, text:so.text, img:"assets/season/"+so.img, color:col, limited:true, label:sd.label, icon:(sd.icon||"🍂"), key:r.s };
     }
     var o=OMIKUJI[r.o];
-    return { name:o.name, text:o.text, img:"assets/omikuji/"+String(r.i+1).padStart(2,"0")+".jpg", color:COLORS[r.c], limited:false };
+    return { name:o.name, text:o.text, img:"assets/omikuji/"+String(r.i+1).padStart(2,"0")+".jpg", color:COLORS[r.c], limited:false, num:r.i+1 };
   }
   function drawToday(){
     var tk=todayKey();
@@ -673,7 +674,9 @@
         x.save(); rrect(x,px,py,pw,ph,44); x.clip();
         var sc=Math.max(pw/im.width, ph/im.height);
         var dw=im.width*sc, dh=im.height*sc;
-        x.drawImage(im, px+(pw-dw)/2, py+(ph-dh)/2, dw, dh);
+        /* 上下のどこを見せるか（写真ごとの指定がなければ真ん中） */
+        var fy=(u.num && typeof IMG_FOCUS!=="undefined" && IMG_FOCUS[u.num]!==undefined) ? IMG_FOCUS[u.num] : 0.5;
+        x.drawImage(im, px+(pw-dw)/2, py+(ph-dh)*fy, dw, dh);
         x.restore();
 
         var cy=py+ph-60, chh=H-cy-112;
